@@ -1,0 +1,74 @@
+### Raspberry Pi NAS / Personal Cloud with Bangalore-friendly links & cost breakdown
+
+For a NAS + personal cloud (Nextcloud + file sharing + backups) on a Raspberry Pi, the cheapest reliable build is Pi 5 + power supply + microSD + USB Ethernet adapter (for a future router/NAT role) + external storage.
+
+![Raspberry Pi 5 Model 4GB RAM - Single Board Computer – Robocraze](https://images.openai.com/static-rsc-4/wWXvjPdCGAWUT4HE9rBXAYxWcYZQgfIsRAqNGSlN0oL3JMiXqrwqpovdTL4GGH6KpDPGTF8PpOhIVH8UOlj-GMZNu6BrGa72fsEIjMWhDwihIrQLsce5JpOEHv0WrVSudMSCUj8xDx9ATGiBsoHDN3gRmiraKx30-Twj5o5s44GWtwoC3E-1yCxpyWVt40J5?purpose=fullsize)
+
+![Official 27W USB-C PD Power Supply for Raspberry Pi 5- White – Indian Hobby Center](https://images.openai.com/static-rsc-4/GEjhz_4Shfeb0cV45ZhHqUpn17C2Z049LPXSZRbmgfwU3bgTlTPUJABi9Ng_tiw7plc5YbJ5eS0zSJ4kNbU80ilYgQUngSpp7sHtZtHoAMFhaDyO0e0imQN6W7eNsKkKcPW3DQYVO0Xixd1z_yTuBuzNCQy4t23lCXETpXd4Svfu1cE6M-Cvl8HdkHF66EvZ?purpose=fullsize)
+
+![Samsung EVO Plus Class 10 32GB Micro SDHC with Adapter](https://images.openai.com/static-rsc-4/BRyVgZUQlMGQmRvNQ6EvlPnxiwd3OkWziFyHgT-I7ecvNxPV1xBvGXo00zOv9o-F_Wf8aFGpbhsCOmc_duYB2g-N04wbT6ivVAcvoTQv23N2gTME8-yFkyW7KeM6kQ3Ghpjavn7LjRgbwhuZoinSNWWESjdQOIi8el30tGhMGlKCsI0RoNbAdcIqa3dYSwJS?purpose=fullsize)
+
+### Suggested hardware (with example purchase links)
+
+| Item                                                                           | Example link                                                                                        | Typical India price (₹)                        |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Raspberry Pi 5 (4GB)                                                           | Official Pi 5 product page · Element14 India listing · Element14 India catalog                      | ~6,500–14,500 (varies by seller and stock)     |
+| Official 27W USB‑C Power Supply                                                | Official Raspberry Pi 5 USB-C PD Power Supply 27W PSU·Raspberry Pi 27W USB-C Power Supply           | ~1,100–1,250                                   |
+| 32GB microSD (Samsung EVO Plus class)                                          | Samsung EVO Plus Class 10 Memory Card·Samsung EVO Class 10 Memory Card MB-MP                        | ~350–700                                       |
+| USB 3.0 Gigabit Ethernet adapter (optional but recommended for router/NAT use) | TP-Link UE300 USB 3.0 Gigabit Ethernet Adapter·TP-Link USB Type-C to RJ45 Gigabit Ethernet Adapter  | ~1,100–1,250                                   |
+| 5-port Gigabit switch (optional)                                               | TP-Link TL-SG1005D 5-Port Gigabit Desktop Switch·TP-Link TL-SG105E 5-Port Gigabit Easy Smart Switch | ~1,450–1,800                                   |
+| External storage for the NAS                                                   | WD Elements Portable External Hard Drive·WD Elements SE Portable SSD                                | 1TB HDD: ~4,000–9,500; 1TB SSD: ~8,000–15,000+ |
+
+Why the wide range? Pi boards have experienced RAM-related price volatility and reseller markups; the official Pi 5 MSRP has historically been much lower than some retail listings.
+
+raspberrypi.com +2
+
+### Realistic Bangalore budget
+
+| Build              | What’s included                              | Expected total |
+| ------------------ | -------------------------------------------- | -------------- |
+| Basic NAS          | Pi 5 + PSU + 32GB microSD + 1TB external HDD | ~₹12k–₹17k     |
+| NAS + router-ready | Basic NAS + USB Ethernet adapter             | ~₹13k–₹18k     |
+| Home-lab NAS       | NAS + router-ready + 5-port gigabit switch   | ~₹15k–₹20k     |
+
+For a pure NAS, the USB Ethernet adapter is not strictly required; the Pi already has one gigabit Ethernet port. It becomes useful if you later want the Pi to act as a router/NAT box with separate WAN/LAN interfaces.
+
+### Free software stack (official links)
+
+| Software             | Use                        | Link                              |
+| -------------------- | -------------------------- | --------------------------------- |
+| Raspberry Pi OS Lite | Base OS                    | Raspberry Pi Foundation downloads |
+| Nextcloud            | Personal cloud / sync      | nextcloud.com/install             |
+| Docker Engine        | Containerized services     | Docker install docs               |
+| Portainer            | Web management UI          | Portainer CE install docs         |
+| WireGuard            | Secure remote access VPN   | WireGuard install docs            |
+| Jellyfin             | Media streaming            | Jellyfin server downloads         |
+| Samba (SMB)          | Windows/macOS file sharing | Samba documentation               |
+
+### Minimal setup path
+
+1. Flash Raspberry Pi OS Lite to the microSD using the Raspberry Pi Imager from raspberrypi.org .
+
+2. Boot the Pi and update packages.
+
+3. Attach the external HDD/SSD and format it (ext4 is fine for Linux-only use).
+
+4. Install Docker.
+
+5. Deploy Nextcloud + MariaDB + Redis with Docker Compose.
+
+6. Expose it only through WireGuard VPN or a reverse proxy with HTTPS (do not open an unauthenticated file share directly to the internet).
+
+7. Enable SMB if you want the drive visible as a network share to Windows/macOS clients.
+
+Remote access recommendation
+
+If this will be reachable from outside your home, WireGuard VPN is the simplest and safest starting point. Expose the VPN port on your ISP router and keep Nextcloud available only over the VPN initially.
+
+Reality check on Pi pricing in India
+
+The Pi 5 4GB official launch price was around US$60 before taxes, but current India retail pricing can be substantially higher depending on stock, RAM market conditions, and reseller margins. Use Raspberry Pi’s official product page and authorized distributors (Element14, DigiKey India, etc.) as reference points, then compare Bangalore marketplace prices before buying.
+
+raspberrypi.com +2
+
+If you want, a copy-paste Docker Compose for Nextcloud + MariaDB + Redis on Raspberry Pi a Bangalore-specific shopping list (Amazon, Robu, Robocraze, Element14) with current totals a WireGuard-only remote access setup (no public Nextcloud port exposure).
