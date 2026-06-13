@@ -1,4 +1,3 @@
-### Raspberry Pi NAS / Personal Cloud with Bangalore-friendly links & cost breakdown
 
 For a NAS + personal cloud (Nextcloud + file sharing + backups) on a Raspberry Pi, the cheapest reliable build is Pi 5 + power supply + microSD + USB Ethernet adapter (for a future router/NAT role) + external storage.
 
